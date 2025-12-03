@@ -1,0 +1,58 @@
+# Dependencies
+node_modules
+**/node_modules
+
+# Build outputs (will be generated in container)
+mcp/dist
+**/dist
+
+# Development files
+.env
+.env.*
+!.env.example
+
+# Git
+.git
+.gitignore
+.gitattributes
+
+# IDE and editors
+.vscode
+.idea
+*.swp
+*.swo
+.editorconfig
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Test files
+coverage
+**/coverage
+*.test.ts
+*.spec.ts
+**/__tests__
+
+# Documentation (except README needed for build)
+CHANGELOG.md
+CONTRIBUTING.md
+LICENSE
+
+# CI/CD
+.github
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Temporary files
+*.tmp
+*.temp
+.cache
+
+# Docker files (avoid recursive copies)
+Dockerfile*
+docker-compose*.yml
+!mcp/Dockerfile

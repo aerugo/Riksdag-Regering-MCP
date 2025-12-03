@@ -1,0 +1,56 @@
+# Riksdag-Regering MCP Server - Docker Compose
+#
+# Production:
+#   docker-compose up -d riksdag-regering-mcp
+#
+# Development:
+#   docker-compose --profile dev up riksdag-regering-mcp-dev
+#
+# Build:
+#   docker-compose build
+
+services:
+  # =============================================================================
+  # Production Service
+  # =============================================================================
+  riksdag-regering-mcp:
+    build:
+      context: .
+      dockerfile: mcp/Dockerfile
+      target: production
+    image: riksdag-regering-mcp:latest
+    container_name: riksdag-regering-mcp
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - LOG_LEVEL=info
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+
+  # =============================================================================
+  # Development Service
+  # =============================================================================
+  riksdag-regering-mcp-dev:
+    build:
+      context: .
+      dockerfile: mcp/Dockerfile
+      target: builder
+    container_name: riksdag-regering-mcp-dev
+    ports:
+      - "3001:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - LOG_LEVEL=debug
+    volumes:
+      - ./mcp/src:/app/src:ro
+    command: ["npx", "tsx", "src/server.ts"]
+    profiles:
+      - dev
